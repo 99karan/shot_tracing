@@ -1,0 +1,16 @@
+[package]
+name = "golf-tracer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.38.1"
+image = "0.25.10"
+rfd = "0.18.0"
+# ONNX Runtime for the ball/person detector (prebuilt runtime is downloaded and linked
+# statically at build time). Pinned: 2.0 is still a release candidate.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "tls-native", "api-31"] }
+
+[profile.dev]
+# image processing in debug builds is otherwise far too slow
+opt-level = 2
